@@ -457,10 +457,9 @@ export const formatSubject = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /**
  * The Schull Academy contact form backend (see /api-docs on that host for the
- * full spec). Currently the STAGING server — the team is not yet watching the
- * production one (api-lms.schull.io). Switch by setting
- * NEXT_PUBLIC_CONTACT_API_BASE in the Vercel project, no code change needed.
+ * full spec). Now pointing to the PRODUCTION server (api-lms.schull.io).
+ * Override locally via NEXT_PUBLIC_CONTACT_API_BASE in .env.local if needed.
  * No auth token is required; confirmed by testing directly against the API.
  */
 export const CONTACT_API_URL =
-  `${process.env.NEXT_PUBLIC_CONTACT_API_BASE || 'https://schull-lms-backend-v2.onrender.com'}/api/schull-academy/contact`;
+  `${process.env.NEXT_PUBLIC_CONTACT_API_BASE || 'https://api-lms.schull.io'}/api/schull-academy/contact`;
